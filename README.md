@@ -1,1 +1,142 @@
 # gaussian-fields
+
+Generate 1D and 2D autocorrelated random fields using FFT-based Gaussian processes.
+
+`gaussian-fields` is a small, dependency-light package (NumPy only) for simulating smooth, spatially or temporally correlated variation, such as environmental noise, landscape variation or autocorrelated time series. Fields are generated with periodic boundaries using an FFT (circulant embedding) approach, which is fast even for large grids.
+
+![Example output](docs/example.png)
+
+## Features
+
+- 1D series (`gaussian_field_1d`) and 2D fields (`gaussian_field_2d`)
+- Fast FFT-based generation
+- Periodic (wrap-around) boundaries
+- Reproducible output via a `seed` argument
+- Pluggable covariance functions (squared-exponential included, write your own easily)
+- Only depends on NumPy
+
+## Installation
+
+From GitHub:
+
+```bash
+pip install git+https://github.com/davidtmscott/gaussian-fields.git
+```
+
+For development:
+
+```bash
+git clone https://github.com/davidtmscott/gaussian-fields.git
+cd gaussian-fields
+python -m venv venv
+venv\Scripts\activate          # Windows (cmd); on macOS/Linux: source venv/bin/activate
+pip install -e ".[dev]"
+```
+
+Requires Python 3.9 or later.
+
+## Quick start
+
+```python
+import matplotlib.pyplot as plt
+import gaussian_fields as gf
+
+# 1D: an autocorrelated series of length 100
+series = gf.gaussian_field_1d(n_years=100, V=1.0, L=5, seed=42)
+
+# 2D: an autocorrelated field, 100 rows by 200 columns
+field = gf.gaussian_field_2d(extent_x=200, extent_y=100, V=1.0, L=10, seed=42)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
+ax1.plot(series)
+ax1.set_title("1D series")
+im = ax2.imshow(field, cmap="viridis")
+ax2.set_title("2D field")
+fig.colorbar(im, ax=ax2)
+plt.show()
+```
+
+## Parameters
+
+| Parameter | Description |
+|---|---|
+| `n_years` | (1D) Length of the series. |
+| `extent_x`, `extent_y` | (2D) Number of grid cells along x and y. The output has shape `(extent_y, extent_x)`. |
+| `V` | Scaling applied to the output. See the note on variance below. |
+| `L` | Length scale of the covariance function. Larger values give smoother, more strongly correlated fields. |
+| `func` | Covariance function `func(Q, L)`, where `Q` is squared distance. Defaults to `rbf`. |
+| `seed` | An integer, a `numpy.random.Generator`, or `None`. Use an integer for reproducible output. |
+
+Both functions return a NumPy array.
+
+## Reproducibility
+
+```python
+a = gf.gaussian_field_1d(100, 1.0, 5, seed=1)
+b = gf.gaussian_field_1d(100, 1.0, 5, seed=1)
+assert (a == b).all()
+```
+
+You can also pass your own generator, which is useful for drawing many independent fields:
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(123)
+fields = [gf.gaussian_field_2d(64, 64, 1.0, 8, seed=rng) for _ in range(10)]
+```
+
+## Custom covariance functions
+
+A covariance function takes the **squared distance** `Q` and the length scale `L`, and returns the covariance. For example, an exponential-type kernel:
+
+```python
+import numpy as np
+import gaussian_fields as gf
+
+def exponential(Q, L):
+    return np.exp(-np.sqrt(Q) / L)
+
+series = gf.gaussian_field_1d(200, 1.0, 10, func=exponential, seed=0)
+field = gf.gaussian_field_2d(100, 100, 1.0, 10, func=exponential, seed=0)
+```
+
+## How it works
+
+The covariance between two points depends only on the distance between them. For periodic boundaries, the covariance is evaluated from each corner of the grid (the four reflected quadrants in 2D, two directions in 1D) and summed. The FFT of this covariance gives the spectral density. Complex white noise is multiplied by the square root of the spectral density and transformed back, and the real part is the autocorrelated field.
+
+## Notes and limitations
+
+- **`V` is a scale factor, not the standard deviation.** The FFT is unnormalised, so the variance of the output depends on `L` and the grid size as well as `V`. If you need a specific standard deviation, standardise the result yourself:
+
+  ```python
+  z = gf.gaussian_field_2d(100, 100, 1.0, 10, seed=0)
+  z = (z - z.mean()) / z.std() * desired_sd
+  ```
+
+- **Periodic boundaries.** The field wraps around: the right edge is correlated with the left edge, and the top with the bottom. If you need non-periodic fields, generate a larger grid and crop it.
+- **Length scale vs. grid size.** Keep `L` well below the grid size (roughly a quarter or less) to avoid the wrap-around dominating the field.
+
+## Testing
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `pytest` before submitting a PR.
+
+## Citation
+
+If you use this package in published work, please cite it:
+
+```
+David Scott (2026). gaussian-fields: FFT-based Gaussian random fields in Python.
+https://github.com/davidtmscott/gaussian-fields
+```
+
+## Licence
+
+Released under the [MIT Licence](LICENSE).
