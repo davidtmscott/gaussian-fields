@@ -124,19 +124,6 @@ pip install -e ".[dev]"
 pytest
 ```
 
-## Contributing
-
-Issues and pull requests are welcome. Please run `pytest` before submitting a PR.
-
-## Citation
-
-If you use this package in published work, please cite it:
-
-```
-David Scott (2026). gaussian-fields: FFT-based Gaussian random fields in Python.
-https://github.com/davidtmscott/gaussian-fields
-```
-
 ## Licence
 
 Released under the [MIT Licence](LICENSE).
