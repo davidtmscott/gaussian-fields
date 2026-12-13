@@ -15,7 +15,7 @@ First release.
 
 - `gaussian_field_1d(n, V, L, func=rbf, seed=None, *, normalize=False)` for 1D autocorrelated series with periodic boundaries.
 - `gaussian_field_2d(extent_x, extent_y, V, L, func=rbf, seed=None, *, normalize=False)` for 2D autocorrelated fields with periodic boundaries.
-- `rbf` (squared-exponential) covariance function, and support for custom covariance functions `func(Q, L)`.
+- `rbf` (squared-exponential), `exponential` and `matern32` covariance functions, and support for custom covariance functions `func(Q, L)`.
 - Reproducible output via `seed` (an integer, a `numpy.random.Generator` or `None`).
 - `normalize=True` option to standardise the output to mean 0 and standard deviation `V`.
 - Input validation with clear `TypeError` and `ValueError` messages.
