@@ -42,7 +42,7 @@ import matplotlib.pyplot as plt
 import gaussian_fields as gf
 
 # 1D: an autocorrelated series of length 100
-series = gf.gaussian_field_1d(n_years=100, V=1.0, L=5, seed=42)
+series = gf.gaussian_field_1d(n=100, V=1.0, L=5, seed=42)
 
 # 2D: an autocorrelated field, 100 rows by 200 columns
 field = gf.gaussian_field_2d(extent_x=200, extent_y=100, V=1.0, L=10, seed=42)
@@ -60,7 +60,7 @@ plt.show()
 
 | Parameter | Description |
 |---|---|
-| `n_years` | (1D) Length of the series. |
+| `n` | (1D) Length of the series. |
 | `extent_x`, `extent_y` | (2D) Number of grid cells along x and y. The output has shape `(extent_y, extent_x)`. |
 | `V` | Scaling applied to the output. See the note on variance below. |
 | `L` | Length scale of the covariance function. Larger values give smoother, more strongly correlated fields. |

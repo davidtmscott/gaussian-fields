@@ -4,12 +4,12 @@ from .kernels import rbf
 from ._utils import get_rng
 
 
-def gaussian_field_1d(n_years, V, L, func=rbf, seed=None):
+def gaussian_field_1d(n, V, L, func=rbf, seed=None):
     """Generate a 1D autocorrelated series with periodic boundaries.
 
     Parameters
     ----------
-    n_years : int
+    n : int
         Length of the series.
     V : float
         Scaling applied to the series.
@@ -22,14 +22,14 @@ def gaussian_field_1d(n_years, V, L, func=rbf, seed=None):
 
     Returns
     -------
-    numpy.ndarray, shape (n_years,)
+    numpy.ndarray, shape (n,)
     """
     rng = get_rng(seed)
 
-    d = np.arange(n_years)
-    d_r = n_years - d
+    d = np.arange(n)
+    d_r = n - d
     K = func(d**2, L) + func(d_r**2, L)
 
-    noise = rng.normal(size=n_years) + 1j * rng.normal(size=n_years)
+    noise = rng.normal(size=n) + 1j * rng.normal(size=n)
     Z = np.fft.ifft(noise * np.sqrt(np.abs(np.fft.fft(K))))
     return V * Z.real

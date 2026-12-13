@@ -19,7 +19,7 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "example.png"
 
 
 def main():
-    series = gf.gaussian_field_1d(n_years=100, V=1.0, L=5, seed=42)
+    series = gf.gaussian_field_1d(n=100, V=1.0, L=5, seed=42)
     field = gf.gaussian_field_2d(extent_x=200, extent_y=100, V=1.0, L=10, seed=42)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
