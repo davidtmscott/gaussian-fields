@@ -72,4 +72,22 @@ def test_explicit_default_kernel_matches_default():
     a = gaussian_field_2d(20, 20, 1.0, 3.0, seed=4)
     b = gaussian_field_2d(20, 20, 1.0, 3.0, func=rbf, seed=4)
     np.testing.assert_array_equal(a, b)
-    
+
+
+@pytest.mark.parametrize("V", [0.5, 1.0, 3.0])
+@pytest.mark.parametrize("L", [1.0, 5.0, 20.0])
+def test_normalize_gives_mean_zero_and_std_V(V, L):
+    z = gaussian_field_2d(60, 40, V, L, seed=0, normalize=True)
+    assert z.mean() == pytest.approx(0.0, abs=1e-12)
+    assert z.std() == pytest.approx(V)
+
+
+def test_normalize_false_is_default():
+    a = gaussian_field_2d(20, 20, 2.0, 3.0, seed=0)
+    b = gaussian_field_2d(20, 20, 2.0, 3.0, seed=0, normalize=False)
+    np.testing.assert_array_equal(a, b)
+
+
+def test_normalize_single_cell_gives_zero():
+    z = gaussian_field_2d(1, 1, 2.0, 3.0, seed=0, normalize=True)
+    np.testing.assert_array_equal(z, 0.0)

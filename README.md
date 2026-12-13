@@ -62,10 +62,11 @@ plt.show()
 |---|---|
 | `n` | (1D) Length of the series. |
 | `extent_x`, `extent_y` | (2D) Number of grid cells along x and y. The output has shape `(extent_y, extent_x)`. |
-| `V` | Scaling applied to the output. See the note on variance below. |
+| `V` | Scale factor applied to the output, or its standard deviation when `normalize=True`. See the notes below. |
 | `L` | Length scale of the covariance function. Larger values give smoother, more strongly correlated fields. |
 | `func` | Covariance function `func(Q, L)`, where `Q` is squared distance. Defaults to `rbf`. |
 | `seed` | An integer, a `numpy.random.Generator`, or `None`. Use an integer for reproducible output. |
+| `normalize` | Keyword-only, default `False`. If `True`, the output is standardised to mean 0 and standard deviation `V`. |
 
 Both functions return a NumPy array. Sizes must be positive integers, `L` must be positive and finite, `V` must be finite and `func` must be callable. Other values raise a `ValueError` or `TypeError`.
 
@@ -107,12 +108,14 @@ The covariance between two points depends only on the distance between them. For
 
 ## Notes and limitations
 
-- **`V` is a scale factor, not the standard deviation.** The FFT is unnormalised, so the variance of the output depends on `L` and the grid size as well as `V`. If you need a specific standard deviation, standardise the result yourself:
+- **By default, `V` is a scale factor, not the standard deviation.** The FFT is unnormalised, so the variance of the output depends on `L` and the grid size as well as `V`. If you need a specific standard deviation, pass `normalize=True`:
 
   ```python
-  z = gf.gaussian_field_2d(100, 100, 1.0, 10, seed=0)
-  z = (z - z.mean()) / z.std() * desired_sd
+  z = gf.gaussian_field_2d(100, 100, V=2.0, L=10, seed=0, normalize=True)
+  z.mean(), z.std()   # (0.0, 2.0), up to rounding
   ```
+
+  This standardises each output by its own sample mean and standard deviation, so every field has exactly mean 0 and standard deviation `V`. Normalised fields therefore don't vary in overall level or spread between draws. A single-cell output is all zeros.
 
 - **Periodic boundaries.** The field wraps around: the right edge is correlated with the left edge, and the top with the bottom. If you need non-periodic fields, generate a larger grid and crop it.
 - **Length scale vs. grid size.** Keep `L` well below the grid size (roughly a quarter or less) to avoid the wrap-around dominating the field.
