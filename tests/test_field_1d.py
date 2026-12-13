@@ -8,6 +8,11 @@ def test_shape(n):
     assert gaussian_field_1d(n, 1.0, 3.0).shape == (n,)
 
 
+def test_length_keyword_is_n():
+    z = gaussian_field_1d(n=20, V=1.0, L=3.0, seed=0)
+    np.testing.assert_array_equal(z, gaussian_field_1d(20, 1.0, 3.0, seed=0))
+
+
 def test_output_is_real_and_finite():
     z = gaussian_field_1d(100, 1.0, 5.0, seed=0)
     assert np.isrealobj(z)
