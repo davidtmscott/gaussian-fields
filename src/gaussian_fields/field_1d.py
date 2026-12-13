@@ -1,7 +1,7 @@
 """1D autocorrelated series (e.g. temporal variation) via FFT."""
 import numpy as np
 from .kernels import rbf
-from ._utils import get_rng
+from ._utils import check_func, check_real, check_size, get_rng
 
 
 def gaussian_field_1d(n, V, L, func=rbf, seed=None):
@@ -23,7 +23,20 @@ def gaussian_field_1d(n, V, L, func=rbf, seed=None):
     Returns
     -------
     numpy.ndarray, shape (n,)
+
+    Raises
+    ------
+    TypeError
+        If ``n`` is not an integer, ``V`` or ``L`` is not a real number,
+        or ``func`` is not callable.
+    ValueError
+        If ``n`` is not positive, ``V`` is not finite, or ``L`` is not
+        positive and finite.
     """
+    n = check_size("n", n)
+    check_real("V", V)
+    check_real("L", L, positive=True)
+    check_func(func)
     rng = get_rng(seed)
 
     d = np.arange(n)

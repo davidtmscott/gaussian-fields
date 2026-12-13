@@ -67,7 +67,7 @@ plt.show()
 | `func` | Covariance function `func(Q, L)`, where `Q` is squared distance. Defaults to `rbf`. |
 | `seed` | An integer, a `numpy.random.Generator`, or `None`. Use an integer for reproducible output. |
 
-Both functions return a NumPy array.
+Both functions return a NumPy array. Sizes must be positive integers, `L` must be positive and finite, `V` must be finite and `func` must be callable. Other values raise a `ValueError` or `TypeError`.
 
 ## Reproducibility
 
