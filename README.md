@@ -1,5 +1,7 @@
 # gaussian-fields
 
+[![tests](https://github.com/davidtmscott/gaussian-fields/actions/workflows/tests.yml/badge.svg)](https://github.com/davidtmscott/gaussian-fields/actions/workflows/tests.yml)
+
 Generate 1D and 2D autocorrelated random fields using FFT-based Gaussian processes.
 
 `gaussian-fields` is a small, dependency-light package (NumPy only) for simulating smooth, spatially or temporally correlated variation, such as environmental noise, landscape variation or autocorrelated time series. Fields are generated with periodic boundaries using an FFT (circulant embedding) approach, which is fast even for large grids.
