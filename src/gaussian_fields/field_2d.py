@@ -1,7 +1,7 @@
 """2D autocorrelated fields (e.g. spatial variation) via FFT."""
 import numpy as np
 from .kernels import rbf
-from ._utils import get_rng
+from ._utils import check_func, check_real, check_size, get_rng
 
 
 def gaussian_field_2d(extent_x, extent_y, V, L, func=rbf, seed=None):
@@ -23,7 +23,21 @@ def gaussian_field_2d(extent_x, extent_y, V, L, func=rbf, seed=None):
     Returns
     -------
     numpy.ndarray, shape (extent_y, extent_x)
+
+    Raises
+    ------
+    TypeError
+        If ``extent_x`` or ``extent_y`` is not an integer, ``V`` or ``L`` is
+        not a real number, or ``func`` is not callable.
+    ValueError
+        If ``extent_x`` or ``extent_y`` is not positive, ``V`` is not finite,
+        or ``L`` is not positive and finite.
     """
+    extent_x = check_size("extent_x", extent_x)
+    extent_y = check_size("extent_y", extent_y)
+    check_real("V", V)
+    check_real("L", L, positive=True)
+    check_func(func)
     rng = get_rng(seed)
 
     y = np.arange(extent_y)[:, None]
