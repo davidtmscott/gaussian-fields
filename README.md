@@ -14,7 +14,7 @@ Generate 1D and 2D autocorrelated random fields using FFT-based Gaussian process
 - Fast FFT-based generation
 - Periodic (wrap-around) boundaries
 - Reproducible output via a `seed` argument
-- Pluggable covariance functions (squared-exponential included, write your own easily)
+- Pluggable covariance functions (squared-exponential, exponential and Matérn 3/2 included, write your own easily)
 - Only depends on NumPy
 
 ## Installation
@@ -89,19 +89,32 @@ rng = np.random.default_rng(123)
 fields = [gf.gaussian_field_2d(64, 64, 1.0, 8, seed=rng) for _ in range(10)]
 ```
 
-## Custom covariance functions
+## Covariance functions
 
-A covariance function takes the **squared distance** `Q` and the length scale `L`, and returns the covariance. For example, an exponential-type kernel:
+Three kernels are included. Each takes the **squared distance** `Q` and the length scale `L`:
+
+| Kernel | Formula (with `r = sqrt(Q)`) | Fields look |
+|---|---|---|
+| `gf.rbf` (default) | `exp(-r² / (2 L²))` | very smooth |
+| `gf.matern32` | `(1 + √3 r / L) · exp(-√3 r / L)` | moderately rough |
+| `gf.exponential` | `exp(-r / L)` | rough |
 
 ```python
-import numpy as np
 import gaussian_fields as gf
 
-def exponential(Q, L):
-    return np.exp(-np.sqrt(Q) / L)
+series = gf.gaussian_field_1d(200, 1.0, 10, func=gf.exponential, seed=0)
+field = gf.gaussian_field_2d(100, 100, 1.0, 10, func=gf.matern32, seed=0)
+```
 
-series = gf.gaussian_field_1d(200, 1.0, 10, func=exponential, seed=0)
-field = gf.gaussian_field_2d(100, 100, 1.0, 10, func=exponential, seed=0)
+### Custom covariance functions
+
+You can pass any function `func(Q, L)` that takes the squared distance and the length scale, and returns the covariance. For example, a rational quadratic kernel:
+
+```python
+def rational_quadratic(Q, L, alpha=1.0):
+    return (1 + Q / (2 * alpha * L**2)) ** -alpha
+
+field = gf.gaussian_field_2d(100, 100, 1.0, 10, func=rational_quadratic, seed=0)
 ```
 
 ## How it works
