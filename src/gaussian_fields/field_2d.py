@@ -1,11 +1,21 @@
 """2D autocorrelated fields (e.g. spatial variation) via FFT."""
+from __future__ import annotations
+
 import numpy as np
 from .kernels import rbf
-from ._utils import check_func, check_real, check_size, get_rng, scale
+from ._utils import Kernel, Seed, check_func, check_real, check_size, get_rng, scale
 
 
-def gaussian_field_2d(extent_x, extent_y, V, L, func=rbf, seed=None, *,
-                      normalize=False):
+def gaussian_field_2d(
+    extent_x: int,
+    extent_y: int,
+    V: float,
+    L: float,
+    func: Kernel = rbf,
+    seed: Seed = None,
+    *,
+    normalize: bool = False,
+) -> np.ndarray:
     """Generate a 2D autocorrelated field with periodic boundaries.
 
     Parameters
