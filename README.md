@@ -129,6 +129,24 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Citation
+
+If you use `gaussian-fields` in your work, please cite it. Citation details are in [`CITATION.cff`](CITATION.cff), and GitHub's "Cite this repository" button gives APA and BibTeX versions. For example:
+
+```bibtex
+@software{scott_gaussian_fields,
+  author  = {Scott, David},
+  title   = {gaussian-fields: 1D and 2D autocorrelated Gaussian random fields},
+  version = {0.1.0},
+  license = {MIT},
+  url     = {https://github.com/davidtmscott/gaussian-fields}
+}
+```
+
+## Changelog
+
+See [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Licence
 
 Released under the [MIT Licence](LICENSE).

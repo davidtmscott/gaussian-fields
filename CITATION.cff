@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "gaussian-fields: 1D and 2D autocorrelated Gaussian random fields"
+type: software
+authors:
+  - family-names: Scott
+    given-names: David
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/davidtmscott/gaussian-fields"
+url: "https://github.com/davidtmscott/gaussian-fields"
+abstract: >-
+  A small NumPy-only Python package for generating 1D and 2D autocorrelated
+  random fields with periodic boundaries using an FFT (circulant embedding)
+  approach.
+keywords:
+  - gaussian process
+  - random fields
+  - autocorrelation
+  - fft
