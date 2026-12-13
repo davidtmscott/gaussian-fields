@@ -1,10 +1,20 @@
 """1D autocorrelated series (e.g. temporal variation) via FFT."""
+from __future__ import annotations
+
 import numpy as np
 from .kernels import rbf
-from ._utils import check_func, check_real, check_size, get_rng, scale
+from ._utils import Kernel, Seed, check_func, check_real, check_size, get_rng, scale
 
 
-def gaussian_field_1d(n, V, L, func=rbf, seed=None, *, normalize=False):
+def gaussian_field_1d(
+    n: int,
+    V: float,
+    L: float,
+    func: Kernel = rbf,
+    seed: Seed = None,
+    *,
+    normalize: bool = False,
+) -> np.ndarray:
     """Generate a 1D autocorrelated series with periodic boundaries.
 
     Parameters

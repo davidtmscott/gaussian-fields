@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gaussian-fields"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Generate 1D and 2D autocorrelated random fields using FFT-based Gaussian processes"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -35,6 +35,9 @@ dev = ["pytest", "matplotlib"]
 Homepage = "https://github.com/davidtmscott/gaussian-fields"
 Repository = "https://github.com/davidtmscott/gaussian-fields"
 Issues = "https://github.com/davidtmscott/gaussian-fields/issues"
+
+[tool.hatch.version]
+path = "src/gaussian_fields/__init__.py"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
