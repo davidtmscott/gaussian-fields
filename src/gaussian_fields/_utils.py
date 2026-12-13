@@ -35,3 +35,13 @@ def check_func(func):
     """Check that the covariance function is callable."""
     if not callable(func):
         raise TypeError(f"func must be callable, got {type(func).__name__}")
+
+
+def scale(z, V, normalize):
+    """Multiply by V, standardising to mean 0 and std 1 first if normalize."""
+    if normalize:
+        z = z - z.mean()
+        sd = z.std()
+        if sd > 0:
+            z = z / sd
+    return V * z

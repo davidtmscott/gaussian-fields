@@ -16,4 +16,3 @@ def test_rbf_decreases_with_distance(L):
 
 def test_rbf_longer_length_scale_means_higher_correlation():
     assert rbf(25.0, 10.0) > rbf(25.0, 2.0)
-    
