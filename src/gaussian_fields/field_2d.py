@@ -64,8 +64,9 @@ def gaussian_field_2d(
     check_func(func)
     rng = get_rng(seed)
 
-    y = np.arange(extent_y)[:, None]
-    x = np.arange(extent_x)[None, :]
+    # float, so squared distances cannot overflow (int32 on Windows, NumPy 1.x)
+    y = np.arange(extent_y, dtype=float)[:, None]
+    x = np.arange(extent_x, dtype=float)[None, :]
     y_r = extent_y - y
     x_r = extent_x - x
 
