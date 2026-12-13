@@ -6,7 +6,7 @@ Generate 1D and 2D autocorrelated random fields using FFT-based Gaussian process
 
 `gaussian-fields` is a small, dependency-light package (NumPy only) for simulating smooth, spatially or temporally correlated variation, such as environmental noise, landscape variation or autocorrelated time series. Fields are generated with periodic boundaries using an FFT (circulant embedding) approach, which is fast even for large grids.
 
-![Example output](docs/example.png)
+![Example output](https://raw.githubusercontent.com/davidtmscott/gaussian-fields/main/docs/example.png)
 
 ## Features
 
@@ -144,7 +144,7 @@ pytest
 
 ## Citation
 
-If you use `gaussian-fields` in your work, please cite it. Citation details are in [`CITATION.cff`](CITATION.cff), and GitHub's "Cite this repository" button gives APA and BibTeX versions. For example:
+If you use `gaussian-fields` in your work, please cite it. Citation details are in [`CITATION.cff`](https://github.com/davidtmscott/gaussian-fields/blob/main/CITATION.cff), and GitHub's "Cite this repository" button gives APA and BibTeX versions. For example:
 
 ```bibtex
 @software{scott_gaussian_fields,
@@ -158,8 +158,8 @@ If you use `gaussian-fields` in your work, please cite it. Citation details are 
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md).
+See [`CHANGELOG.md`](https://github.com/davidtmscott/gaussian-fields/blob/main/CHANGELOG.md).
 
 ## Licence
 
-Released under the [MIT Licence](LICENSE).
+Released under the [MIT Licence](https://github.com/davidtmscott/gaussian-fields/blob/main/LICENSE).
