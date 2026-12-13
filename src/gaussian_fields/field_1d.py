@@ -62,7 +62,8 @@ def gaussian_field_1d(
     check_func(func)
     rng = get_rng(seed)
 
-    d = np.arange(n)
+    # float, so squared distances cannot overflow (int32 on Windows, NumPy 1.x)
+    d = np.arange(n, dtype=float)
     d_r = n - d
     K = func(d**2, L) + func(d_r**2, L)
 

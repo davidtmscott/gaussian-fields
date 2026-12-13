@@ -27,3 +27,36 @@ def test_1d_matches_reference():
 def test_2d_matches_reference():
     z = gaussian_field_2d(4, 3, 1.0, 2.0, seed=42)
     np.testing.assert_allclose(z, EXPECTED_2D, rtol=1e-10, atol=1e-12)
+
+
+class RecordingKernel:
+    """rbf kernel that remembers every Q it was called with."""
+
+    def __init__(self):
+        self.Qs = []
+
+    def __call__(self, Q, L):
+        self.Qs.append(np.asarray(Q))
+        return np.exp(-Q / (2 * L**2))
+
+
+def test_1d_squared_distances_are_float_and_do_not_overflow():
+    # 50_000**2 > 2**31 - 1, which overflows int32 (the default integer
+    # type on Windows with NumPy 1.x).
+    n = 50_000
+    k = RecordingKernel()
+    z = gaussian_field_1d(n, 1.0, 5.0, func=k, seed=0)
+    assert all(np.issubdtype(Q.dtype, np.floating) for Q in k.Qs)
+    assert min(Q.min() for Q in k.Qs) >= 0
+    assert max(Q.max() for Q in k.Qs) == float(n) ** 2
+    assert np.all(np.isfinite(z))
+
+
+def test_2d_squared_distances_are_float_and_do_not_overflow():
+    extent_x = 50_000
+    k = RecordingKernel()
+    z = gaussian_field_2d(extent_x, 1, 1.0, 5.0, func=k, seed=0)
+    assert all(np.issubdtype(Q.dtype, np.floating) for Q in k.Qs)
+    assert min(Q.min() for Q in k.Qs) >= 0
+    assert max(Q.max() for Q in k.Qs) == float(extent_x) ** 2 + 1
+    assert np.all(np.isfinite(z))
