@@ -1,20 +1,28 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
 name = "gaussian-fields"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Generate 1D and 2D autocorrelated random fields using FFT-based Gaussian processes"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
-authors = [{ name = "Your Name", email = "you@example.com" }]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "David Scott", email = "davidtmscott@gmail.com" }]
 keywords = ["gaussian process", "random fields", "autocorrelation", "fft"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
     "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
 ]
 dependencies = [
     "numpy>=1.20",
@@ -24,7 +32,12 @@ dependencies = [
 dev = ["pytest", "matplotlib"]
 
 [project.urls]
-Homepage = "https://github.com/YOURUSER/gaussian-fields"
+Homepage = "https://github.com/davidtmscott/gaussian-fields"
+Repository = "https://github.com/davidtmscott/gaussian-fields"
+Issues = "https://github.com/davidtmscott/gaussian-fields/issues"
+
+[tool.hatch.version]
+path = "src/gaussian_fields/__init__.py"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
