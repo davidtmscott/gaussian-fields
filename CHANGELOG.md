@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Python 3.14 is tested in CI and listed in the package classifiers.
+
 ## [0.1.0] - 2026-12-13
 
 First release.
